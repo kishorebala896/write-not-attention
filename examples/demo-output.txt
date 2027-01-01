@@ -1,0 +1,34 @@
+Evidence recall when compressing a 120-sentence document
+(12 evidence sentences hidden among distractors, echoes, filler;
+ 200 synthetic documents per number)
+
+== default: heads write with mixed signs ==
+budget               attention              write norm             signed proj   abs proj (WriteAlign)                  oracle
+  10%                    0.058                   0.015                   0.237                   0.558                   0.954
+  20%                    0.158                   0.249                   0.330                   0.829                   1.000
+  30%                    0.310                   0.641                   0.386                   0.955                   1.000
+
+Ablation: what if every head writes with the same sign?
+Then signed projection should stop cancelling itself out.
+
+== sign_flip_prob = 0 ==
+budget               attention              write norm             signed proj   abs proj (WriteAlign)                  oracle
+  10%                    0.058                   0.013                   0.560                   0.561                   0.954
+  20%                    0.158                   0.262                   0.832                   0.828                   1.000
+  30%                    0.310                   0.640                   0.990                   0.953                   1.000
+
+== sign_flip_prob = 0.25 ==
+budget               attention              write norm             signed proj   abs proj (WriteAlign)                  oracle
+  10%                    0.058                   0.013                   0.454                   0.563                   0.954
+  20%                    0.158                   0.249                   0.703                   0.828                   1.000
+  30%                    0.310                   0.639                   0.804                   0.950                   1.000
+
+Ablation: what if distractors don't hog attention?
+Attention-based selection should recover somewhat.
+
+== distractor_attention = 1.0 ==
+budget               attention              write norm             signed proj   abs proj (WriteAlign)                  oracle
+  10%                    0.152                   0.015                   0.237                   0.558                   0.954
+  20%                    0.308                   0.249                   0.330                   0.829                   1.000
+  30%                    0.486                   0.641                   0.386                   0.955                   1.000
+
